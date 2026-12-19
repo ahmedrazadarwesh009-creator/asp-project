@@ -1,0 +1,56 @@
+﻿@using my_web_app.Dto
+
+@model UserDto
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white text-center">
+                    <h3>Login Form</h3>
+                </div>
+                <div>@ViewBag.SuccessMessage</div>
+                <div>@ViewBag.ErrorMessage</div>
+                <div class="card-body">
+
+                    <form asp-action="loginUser">
+                        <!-- Email -->
+                        <div class="mb-3">
+                            <label class="form-label">Email Address</label>
+                            <input type="email" class="form-control"
+                                   placeholder="Enter your email" required name="Email" asp-for="Email">
+                        </div>
+
+                        <!-- Password -->
+                        <div class="mb-3">
+                            <label class="form-label">Password</label>
+                            <input type="password" class="form-control"
+                                   placeholder="Enter your password" required name="Password" asp-for="Password">
+                        </div>
+
+                        <!-- Remember Me -->
+                        <div class="mb-3 form-check">
+                            <input type="checkbox" class="form-check-input"
+                                   id="remember">
+                            <label class="form-check-label" for="remember">
+                                Remember Me
+                            </label>
+                        </div>
+
+                        <!-- Login Button -->
+                        <input type="submit" value="Login" class="btn btn-primary w-100" />
+
+                    </form>
+
+                </div>
+
+                <div class="card-footer text-center">
+                    Don't have an account?
+                    <a asp-action="register">Register Here</a>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</div>

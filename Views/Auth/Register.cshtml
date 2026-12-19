@@ -1,0 +1,60 @@
+﻿@using my_web_app.Dto
+@model UserDto 
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+
+            <div class="card shadow">
+                
+                <div class="card-header bg-success text-white text-center">
+                    <h3>Registration Form</h3>
+                </div>
+
+                <div class="card-body">
+
+                    <div>@ViewBag.ErrorMessage</div>
+
+                    <form asp-action="CreateUser"> 
+
+                        <!-- Username -->
+                        <div class="mb-3">
+                            <label class="form-label">Username</label>
+                            <input type="text" class="form-control" name="username" asp-for="Username"
+                                   placeholder="Enter your username" required>
+                        </div>
+
+                        <!-- Email -->
+                        <div class="mb-3">
+                            <label class="form-label">Email Address</label>
+                            <input type="email" class="form-control" name = "email" asp-for="Email"
+                                   placeholder="Enter your email" required>
+                        </div>
+
+                        <!-- Password -->
+                        <div class="mb-3">
+                            <label class="form-label">Password</label>
+                            <input type="password" class="form-control" name ="password" asp-for="Password"
+                                   placeholder="Enter your password"
+                                    required>
+                        </div>
+
+
+                        <!-- Register Button -->
+                        <input type="submit" class="btn btn-success w-100" value="Register"/>
+  
+
+                    </form>
+
+                </div>
+
+                <div class="card-footer text-center">
+                    Already have an account?
+                    <a asp-action="login">Login Here</a>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</div>
