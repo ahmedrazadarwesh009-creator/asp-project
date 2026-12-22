@@ -1,5 +1,7 @@
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using my_web_app.Data;
+using my_web_app.Models;
 
 namespace my_web_app
 {
@@ -12,6 +14,8 @@ namespace my_web_app
             builder.Services.AddDbContext<AppDbContext>(options =>
 
             options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+
+            builder.Services.AddScoped<IPasswordHasher<User>, PasswordHasher<User>>();
 
             // Add services to the container.
             builder.Services.AddControllersWithViews();
