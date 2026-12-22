@@ -13,8 +13,7 @@ namespace my_web_app.Controllers
             return View(products);
         }
 
-        [HttpPost]
-        [ValidateAntiForgeryToken]
+
         public async Task<IActionResult> SaveProduct(Product product)
         {
             if (!ModelState.IsValid)
@@ -46,8 +45,7 @@ namespace my_web_app.Controllers
             return RedirectToAction("Index");
         }
 
-        [HttpPost]
-        [ValidateAntiForgeryToken]
+
         public async Task<IActionResult> DeleteProduct(int id)
         {
             var product = await _context.Products.FindAsync(id);
